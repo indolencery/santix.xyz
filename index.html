@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santix — a personal command center for Linux</title>
+  <meta name="description" content="Santix watches your email, Discord servers, VPS machines and money obligations, and puts everything that needs attention in one local-first inbox. No telemetry." />
+  <link rel="icon" type="image/svg+xml" href="assets/trefoil.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./">
+      <img src="assets/trefoil.svg" alt="" width="26" height="26" />
+      <span class="wordmark">Santix</span>
+    </a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#security">Security</a>
+      <a href="#download">Download</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img class="hero-icon" src="assets/app-icon.svg" alt="Santix app icon" width="168" height="168" />
+      <h1 class="wordmark">Santix</h1>
+      <p class="tagline">A personal command center for Linux.</p>
+      <p class="lede">
+        One window — and a tray icon — that watches your email, your Discord servers,
+        your VPS machines and your money obligations, puts everything that needs
+        attention in one inbox, and alerts you when something changes.
+        Single user, local-first, no telemetry.
+      </p>
+      <div class="cta-row">
+        <a class="button primary" href="https://github.com/indolencery/santix.xyz/releases/download/v0.1.0/Santix_0.1.0_amd64.AppImage">Download AppImage</a>
+        <a class="button" href="https://github.com/indolencery/santix.xyz/releases/download/v0.1.0/Santix_0.1.0_amd64.deb">.deb</a>
+        <a class="button" href="https://github.com/indolencery/santix.xyz/releases/download/v0.1.0/santix-0.1.0-1.x86_64.rpm">.rpm</a>
+      </div>
+      <p class="cta-note">v0.1.0 · Linux x86-64 · <a href="#download">install notes</a></p>
+    </section>
+
+    <section id="features" class="section">
+      <h2>Everything in one inbox</h2>
+      <div class="grid">
+        <article>
+          <h3>Unified inbox</h3>
+          <p>Email, Discord mentions, VPS alerts and money reminders in one searchable list, with rules that label, notify, and forward what matters.</p>
+        </article>
+        <article>
+          <h3>Encrypted vault</h3>
+          <p>Every credential — IMAP passwords, SSH keys, bot tokens — is sealed in a local vault (Argon2id + XChaCha20-Poly1305). No command ever returns a secret to the UI.</p>
+        </article>
+        <article>
+          <h3>Mail tracking</h3>
+          <p>Multiple IMAP accounts over password or OAuth2, opened read-only so Santix never marks your mail as read.</p>
+        </article>
+        <article>
+          <h3>VPS monitoring</h3>
+          <p>Read-only SSH checks — CPU, memory, disk, failed services, Docker containers — plus HTTP/TCP health checks, with the host key pinned on first connect.</p>
+        </article>
+        <article>
+          <h3>Money reminders</h3>
+          <p>Cards by last four digits only, subscriptions detected from receipts and statements, due-date reminders. No card numbers stored, ever.</p>
+        </article>
+        <article>
+          <h3>Discord &amp; webhooks</h3>
+          <p>Bot-based server watching, Rich Presence builder, and signed webhooks in and out for automations.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="security" class="section security">
+      <h2>Local-first, by design</h2>
+      <p class="security-copy">
+        Santix runs entirely on your machine. There is no account, no cloud sync and no
+        telemetry — your data lives in a SQLite database in
+        <code>~/.local/share/sh.santix.desktop/</code>, and your secrets stay in the
+        encrypted vault.
+      </p>
+    </section>
+
+    <section id="download" class="section">
+      <h2>Download</h2>
+      <p class="section-copy">Santix 0.1.0 for Linux x86-64.</p>
+      <div class="downloads">
+        <article>
+          <h3>AppImage</h3>
+          <p>Portable, no install.</p>
+          <code>chmod +x Santix_0.1.0_amd64.AppImage<br />./Santix_0.1.0_amd64.AppImage</code>
+          <a class="button primary" href="https://github.com/indolencery/santix.xyz/releases/download/v0.1.0/Santix_0.1.0_amd64.AppImage">Santix_0.1.0_amd64.AppImage</a>
+        </article>
+        <article>
+          <h3>Debian / Ubuntu (.deb)</h3>
+          <p>Installs with your package manager, tray dependencies included.</p>
+          <code>sudo apt install ./Santix_0.1.0_amd64.deb</code>
+          <a class="button primary" href="https://github.com/indolencery/santix.xyz/releases/download/v0.1.0/Santix_0.1.0_amd64.deb">Santix_0.1.0_amd64.deb</a>
+        </article>
+        <article>
+          <h3>Fedora / RHEL (.rpm)</h3>
+          <p>Installs with dnf.</p>
+          <code>sudo dnf install ./santix-0.1.0-1.x86_64.rpm</code>
+          <a class="button primary" href="https://github.com/indolencery/santix.xyz/releases/download/v0.1.0/santix-0.1.0-1.x86_64.rpm">santix-0.1.0-1.x86_64.rpm</a>
+        </article>
+      </div>
+      <p class="section-copy small">
+        On GNOME, enable the “AppIndicator and KStatusNotifierItem Support” shell extension
+        for the tray icon — without it Santix keeps running minimized instead of hiding.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <img src="assets/trefoil.svg" alt="" width="20" height="20" />
+    <span>Santix · santix.xyz · Local-first. No telemetry.</span>
+  </footer>
+</body>
+</html>
