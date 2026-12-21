@@ -408,22 +408,6 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
 .dl-row .button { margin-left: auto; }
 .download-note { margin: 1.4rem 0 0; color: var(--muted); font-size: 0.9rem; max-width: 34rem; }
 
-.fab {
-  position: absolute;
-  right: 1.6rem;
-  bottom: 1.6rem;
-  width: 58px; height: 58px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(145deg, #f5a83d, #e07f1d);
-  color: #14100b;
-  box-shadow: 0 12px 32px rgba(224, 136, 40, 0.35);
-  text-decoration: none;
-}
-.fab:hover { filter: brightness(1.08); }
-.fab svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-
 .site-footer {
   display: flex;
   justify-content: space-between;
@@ -442,5 +426,4 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
   .unlock-art { min-height: 300px; }
   .dl-row { flex-wrap: wrap; }
   .dl-row .button { margin-left: 0; }
-  .fab { display: none; }
 }
