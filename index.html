@@ -90,11 +90,6 @@ nav.top .links a:hover { color: var(--t1); }
 .window img { border-radius: 10px; width: 100%; }
 .window.glow::before { content: ''; position: absolute; left: 10%; right: 10%; top: -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--amber), transparent); opacity: .7; }
 
-/* ---------- ticker ---------- */
-.ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; padding: 18px 0; background: var(--bg2); }
-.ticker .track { display: flex; gap: 46px; width: max-content; animation: tick 46s linear infinite; }
-.ticker span { font-family: var(--mono); font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: var(--t3); display: inline-flex; align-items: center; gap: 46px; }
-.ticker span::after { content: '✦'; color: var(--amber); font-size: 10px; }
 @keyframes tick { to { transform: translateX(-50%); } }
 
 /* ---------- sections ---------- */
@@ -240,7 +235,6 @@ footer { position: relative; overflow: hidden; border-top: 1px solid var(--line)
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rv { opacity: 1; transform: none; transition: none; }
-  .ticker .track { animation: none; }
 }
 </style>
 </head>
@@ -304,13 +298,6 @@ footer { position: relative; overflow: hidden; border-top: 1px solid var(--line)
     </div>
   </div>
 </header>
-
-<div class="ticker" aria-hidden="true">
-  <div class="track">
-    <span>Mail</span><span>Discord</span><span>Servers</span><span>Health checks</span><span>Subscriptions</span><span>Cards</span><span>Webhooks</span><span>Rich Presence</span><span>Rules</span><span>Encrypted vault</span>
-    <span>Mail</span><span>Discord</span><span>Servers</span><span>Health checks</span><span>Subscriptions</span><span>Cards</span><span>Webhooks</span><span>Rich Presence</span><span>Rules</span><span>Encrypted vault</span>
-  </div>
-</div>
 
 <section class="sec" id="inbox">
   <div class="wrap">
