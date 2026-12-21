@@ -95,7 +95,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   -webkit-backdrop-filter: blur(26px) saturate(1.8);
   z-index: 50;
 }
-.brand { text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+.brand img { width: 26px; height: 26px; flex: none; }
 .wordmark {
   font-family: var(--serif);
   font-size: 1.65rem;
@@ -230,24 +231,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
   animation: shine 4.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 @keyframes shine { 0% { background-position: 100% 0; } 55%, 100% { background-position: 0 0; } }
-.hero h1 img.h1-mark { height: 0.62em; width: 0.62em; vertical-align: -0.04em; margin: 0 0.05em; }
-
-.dl-pill {
-  max-width: 540px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.45rem 0.45rem 0.45rem 1.4rem;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 999px;
-  background: rgba(8, 8, 8, 0.72);
-  backdrop-filter: blur(12px);
-  text-align: left;
-}
-.dl-pill-text { font-family: var(--mono); font-size: 0.92rem; color: var(--ink); margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dl-pill-text .dim2 { color: var(--faint); }
-.dl-pill .button svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-left: 0.35rem; }
+.button > svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-left: 0.35rem; }
 .hero-formats { margin: 1rem 0 0; color: var(--faint); font-size: 0.88rem; }
 .hero-formats a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 .hero-formats a:hover { color: var(--ink); }
