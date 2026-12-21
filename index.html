@@ -6,7 +6,7 @@
 <title>Santix — everything that needs you, in one place</title>
 <meta name="description" content="Santix is a local-first command center for Linux. Email, Discord, servers, subscriptions and cards in one inbox, with every credential encrypted on your machine.">
 <meta name="theme-color" content="#0b0b0b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RRsp3M2Qm+mM4zxCKEXcOTuNpEP+agQndIE3DcT4pC8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4P435KOGJvv+rRsQgqepmZNkOYDPZpUep7IEgMtJEhI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <link rel="canonical" href="https://santix.xyz/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' fill='none' stroke='%23E08828' stroke-width='5'%3E%3Ccircle cx='50' cy='42' r='18'/%3E%3Ccircle cx='36' cy='62' r='18'/%3E%3Ccircle cx='64' cy='62' r='18'/%3E%3Cpath d='M50 22V118'/%3E%3C/svg%3E">
 <style>
@@ -98,7 +98,7 @@ section { position: relative; }
 .sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 56px; }
 .sec-head h2 { font-size: clamp(42px, 5.4vw, 76px); margin: 14px 0 0; }
 .sec-head p { color: var(--t2); margin: 0; max-width: 470px; justify-self: end; }
-@media (max-width: 900px) { .sec-head { grid-template-columns: 1fr; } .sec-head p { justify-self: start; } .sec { padding: 90px 0; } }
+@media (max-width: 900px) { .sec-head { grid-template-columns: 1fr; margin-bottom: 36px; } .sec-head p { justify-self: start; } .sec { padding: 90px 0; } }
 
 /* annotated home preview */
 .annot { position: relative; }
@@ -166,9 +166,16 @@ section { position: relative; }
 .demo .bgx::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11,11,11,calc(var(--dim, .6) + .2)), rgba(11,11,11,var(--dim, .6)) 70%); }
 .demo .greet { font-family: var(--display); font-weight: 300; font-size: clamp(40px, 5vw, 64px); line-height: 1; min-height: 1em; }
 .demo .sub { margin-top: 10px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--t3); }
-.demo .mini { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.demo .mini div { border: 1px solid var(--line2); border-radius: 12px; padding: 14px; background: rgba(10,10,10,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.demo .mini { margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.demo .mini div { min-width: 0; border: 1px solid var(--line2); border-radius: 12px; padding: 14px; background: rgba(10,10,10,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .demo .mini b { display: block; font-weight: 300; font-size: 26px; margin-top: 6px; }
+@media (max-width: 520px) {
+  .demo { padding: 20px; }
+  .demo .mini { gap: 8px; }
+  .demo .mini div { padding: 10px 9px; }
+  .demo .mini .label { font-size: 9.5px; letter-spacing: .08em; }
+  .demo .mini b { font-size: 21px; margin-top: 4px; }
+}
 .controls { display: flex; flex-direction: column; gap: 22px; }
 .seg { display: inline-flex; flex-wrap: wrap; padding: 3px; gap: 2px; border-radius: 999px; background: rgba(255,255,255,.035); border: 1px solid var(--line); align-self: flex-start; }
 .seg button { font: inherit; color: var(--t3); background: none; border: 0; height: 32px; padding: 0 14px; border-radius: 999px; font-size: 13px; cursor: pointer; }
@@ -221,9 +228,10 @@ summary::after { content: '+'; color: var(--amber); font-size: 22px; line-height
 details[open] summary::after { transform: rotate(45deg); }
 details p { color: var(--t2); margin: 14px 0 0; max-width: 720px; }
 
-/* footer, after the ASCII-architecture reference */
+/* banner between the hero and section 01, after the ASCII-architecture reference */
+.ascii { position: relative; height: clamp(240px, 23vw, 320px); overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #080808; isolation: isolate; }
+/* footer */
 footer { position: relative; overflow: hidden; border-top: 1px solid var(--line); background: #080808; isolation: isolate; }
-.ascii { position: relative; height: clamp(240px, 23vw, 320px); overflow: hidden; border-bottom: 1px solid var(--line); }
 .ascii canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ascii .bigword { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-family: var(--display); font-weight: 300; font-size: clamp(110px, 21vw, 300px); line-height: 1; color: rgba(255,255,255,.92); letter-spacing: -.02em; mix-blend-mode: difference; pointer-events: none; }
 .foot-in { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 30px; padding: 56px 0 30px; }
@@ -302,6 +310,8 @@ footer { position: relative; overflow: hidden; border-top: 1px solid var(--line)
     </div>
   </div>
 </header>
+
+<div class="ascii"><canvas id="ascii" aria-hidden="true"></canvas><div class="bigword">Santix</div></div>
 
 <section class="sec" id="inbox">
   <div class="wrap">
@@ -545,7 +555,6 @@ footer { position: relative; overflow: hidden; border-top: 1px solid var(--line)
   <div class="wrap">
     <div class="sec-head">
       <div><span class="label">07 · Questions</span><h2 class="display rv">Good to know.</h2></div>
-      <p></p>
     </div>
     <div class="faq">
       <details><summary>What happens if I forget my master password?</summary><p>It can't be recovered. Santix never stores it, and nothing can open the vault without it. You would delete the vault and add your accounts again. Your inbox history and settings aren't in the vault, so they survive.</p></details>
@@ -559,7 +568,6 @@ footer { position: relative; overflow: hidden; border-top: 1px solid var(--line)
 </section>
 
 <footer>
-  <div class="ascii"><canvas id="ascii" aria-hidden="true"></canvas><div class="bigword">Santix</div></div>
   <div class="wrap">
     <div class="foot-in">
       <div>
@@ -631,7 +639,7 @@ footer { position: relative; overflow: hidden; border-top: 1px solid var(--line)
   const sl = () => { demo.style.setProperty('--blur', blur.value + 'px'); demo.style.setProperty('--dim', dim.value / 100); document.getElementById('blurV').textContent = blur.value + 'px'; document.getElementById('dimV').textContent = dim.value + '%'; };
   blur.addEventListener('input', sl); dim.addEventListener('input', sl); sl(); render();
 
-  // footer ASCII field: arcs of glyphs breaking up toward the bottom (static when reduced motion)
+  // banner ASCII field: arcs of glyphs breaking up toward the bottom (static when reduced motion)
   const cv = document.getElementById('ascii'), g = cv.getContext('2d');
   const words = 'SANTIX · MAIL · DISCORD · SERVERS · MONEY · VAULT · ';
   let t = 0, raf = 0;
