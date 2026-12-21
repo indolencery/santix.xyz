@@ -228,14 +228,6 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
   animation: shine 4.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 @keyframes shine { 0% { background-position: 100% 0; } 55%, 100% { background-position: 0 0; } }
-.hl {
-  background: #f2efe9;
-  color: #000;
-  padding: 0 0.16em;
-  border-radius: 0.14em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
 .hero h1 img.h1-mark { height: 0.62em; width: 0.62em; vertical-align: -0.04em; margin: 0 0.05em; }
 
 .dl-pill {
