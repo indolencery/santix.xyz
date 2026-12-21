@@ -1,48 +1,39 @@
 # santix.xyz
 
-Static landing/download page for Santix, hosted on GitHub Pages.
-This repo contains only the built site — the app source lives in a separate, private project.
+Single-file landing/download page for Santix, hosted on GitHub Pages.
 
-- `index.html`, `style.css` — the page
-- `assets/` — brand SVGs (from the app's `docs/brand/`)
-- `CNAME` — `santix.xyz`, read by GitHub Pages
+- `index.html` — the entire site: inline CSS/JS, fonts and images inlined as data URIs by the build.
+- `CNAME` — `santix.xyz`, read by GitHub Pages.
 
-## Redeploy
+## Source and rebuild
 
-Edit the HTML/CSS, then:
+The source lives in the Santix app repo at `web/`:
 
-```sh
-git add -A && git commit -m "Update site" && git push
-```
+- `web/src/index.html` — template with `{{font:…}}` / `{{img:…}}` placeholders
+- `web/src/img/*.webp` — images
+- `web/build.py` — inlines fonts (from `ui/node_modules`) and images into one self-contained HTML file
 
-GitHub Pages rebuilds from `main` within a minute or two.
-
-## New release
-
-Build the app (`make build` in the app project), then attach the bundles
-to a GitHub release here with the same file names the page links to:
+To redeploy after editing the source:
 
 ```sh
-gh release create v0.1.0 --repo indolencery/santix.xyz --title "Santix 0.1.0" \
-  target/release/bundle/appimage/Santix_0.1.0_amd64.AppImage \
-  target/release/bundle/deb/Santix_0.1.0_amd64.deb \
-  target/release/bundle/rpm/santix-0.1.0-1.x86_64.rpm
+cd /path/to/santix/web && python3 build.py   # writes web/santix.html
+cp santix.html /path/to/santix-site/index.html
+# rewrite the relative download links to the GitHub release assets, then commit + push
 ```
+
+The template links to `downloads/<file>`; at deploy time those three hrefs are
+rewritten to the `v0.1.0` GitHub release assets in this repo
+(`releases/download/v0.1.0/…`), which is where the AppImage/.deb/.rpm live.
 
 ## DNS (Namecheap)
 
-At Namecheap → Domain List → `santix.xyz` → Advanced DNS, delete the
-default Namecheap URL/AAAA records for the hostnames below and add:
+Unchanged: four A records for `@` → GitHub Pages IPs (`185.199.108.153`–`111.153`)
+and `www` CNAME → `indolencery.github.io`. HTTPS enforcement is enabled in
+GitHub Settings → Pages once the certificate provisions.
 
-| Type | Host | Value | TTL |
-| --- | --- | --- | --- |
-| A | `@` | `185.199.108.153` | Automatic |
-| A | `@` | `185.199.109.153` | Automatic |
-| A | `@` | `185.199.110.153` | Automatic |
-| A | `@` | `185.199.111.153` | Automatic |
-| CNAME | `www` | `indolencery.github.io` | Automatic |
+## Backup of the previous site
 
-Then in this repo's GitHub Settings → Pages, set the custom domain to
-`santix.xyz` (already set via the `CNAME` file) and wait for the
-"DNS check successful" / HTTPS certificate to appear. Propagation is
-usually minutes, occasionally up to a few hours.
+The previous multi-file design is preserved:
+
+- Git tag `backup-2026-12-21-pre-web-rebuild` in this repo (the commit just before this rebuild)
+- Local copy at `/home/tay/santix-site-backup-2026-12-21`
