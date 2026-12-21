@@ -113,21 +113,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   text-decoration: none;
 }
 .micro-nav a:hover { color: var(--ink); }
-.header-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 1.15rem;
-  border-radius: 12px;
-  background: #f2efe9;
-  color: #000;
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.header-cta:hover { background: #fff; }
-.header-cta svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- layout ---------- */
 main { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
