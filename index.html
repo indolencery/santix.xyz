@@ -13,108 +13,205 @@
 <body>
   <header class="site-header">
     <a class="brand" href="./">
-      <img src="assets/trefoil.svg" alt="" width="26" height="26" />
       <span class="wordmark">Santix</span>
     </a>
-    <nav>
+    <nav class="micro-nav">
       <a href="#features">Features</a>
       <a href="#security">Security</a>
       <a href="#download">Download</a>
     </nav>
+    <a class="header-cta" href="#download">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11" /><path d="m7 11 5 5 5-5" /><path d="M5 20h14" /></svg>
+      Get Santix
+    </a>
   </header>
 
   <main>
     <section class="hero">
-      <img class="hero-icon" src="assets/app-icon.svg" alt="Santix app icon" width="168" height="168" />
-      <h1 class="wordmark">Santix</h1>
-      <p class="tagline">A personal command center for Linux.</p>
+      <p class="micro-label"><span class="accent-dot"></span> Santix · A personal command center for Linux</p>
+      <h1>Everything that needs you,<br /><em>one place.</em></h1>
       <p class="lede">
         One window — and a tray icon — that watches your email, your Discord servers,
         your VPS machines and your money obligations, puts everything that needs
         attention in one inbox, and alerts you when something changes.
-        Single user, local-first, no telemetry.
       </p>
       <div class="cta-row">
-        <a class="button primary" href="https://github.com/indolencery/santix.xyz/releases/download/v0.1.0/Santix_0.1.0_amd64.AppImage">Download AppImage</a>
-        <a class="button" href="https://github.com/indolencery/santix.xyz/releases/download/v0.1.0/Santix_0.1.0_amd64.deb">.deb</a>
-        <a class="button" href="https://github.com/indolencery/santix.xyz/releases/download/v0.1.0/santix-0.1.0-1.x86_64.rpm">.rpm</a>
+        <a class="button white" href="https://github.com/indolencery/santix.xyz/releases/download/v0.1.0/Santix_0.1.0_amd64.AppImage">Download AppImage</a>
+        <a class="button ghost" href="#download">.deb &amp; .rpm</a>
       </div>
-      <p class="cta-note">v0.1.0 · Linux x86-64 · <a href="#download">install notes</a></p>
+      <figure class="shot-frame">
+        <img src="assets/img/home.jpg" alt="Santix home screen showing needs attention, servers and subscriptions panels" width="1280" height="880" />
+        <figcaption class="micro-label muted-row"><span>Interface preview</span><span>Sample data</span></figcaption>
+      </figure>
     </section>
 
     <section id="features" class="section">
-      <h2>Everything in one inbox</h2>
+      <div class="section-head">
+        <div>
+          <p class="micro-label">Features</p>
+          <h2>One inbox for everything.</h2>
+        </div>
+        <p class="micro-label faint">Six modules · Local</p>
+      </div>
+
       <div class="grid">
-        <article>
+        <article class="card">
+          <div class="card-head"><span>Inbox</span><span class="faint">Today</span></div>
+          <div class="icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6" /><path d="M10 20a2 2 0 0 0 4 0" /></svg>
+          </div>
           <h3>Unified inbox</h3>
-          <p>Email, Discord mentions, VPS alerts and money reminders in one searchable list, with rules that label, notify, and forward what matters.</p>
+          <p>Mail, Discord mentions, VPS alerts and money reminders in one searchable list.</p>
+          <ul class="pill-list">
+            <li><span class="pill">Mail</span> Invoice available</li>
+            <li><span class="pill">Discord</span> @you in #ops</li>
+            <li><span class="pill">VPS</span> A service stopped responding</li>
+            <li><span class="pill">Bill</span> Streaming plan renews tomorrow</li>
+          </ul>
         </article>
-        <article>
+
+        <article class="card">
+          <div class="card-head"><span>Vault</span><span class="faint">Encrypted at rest</span></div>
+          <div class="icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /><circle cx="12" cy="15" r="1.4" /></svg>
+          </div>
           <h3>Encrypted vault</h3>
-          <p>Every credential — IMAP passwords, SSH keys, bot tokens — is sealed in a local vault (Argon2id + XChaCha20-Poly1305). No command ever returns a secret to the UI.</p>
+          <p>Every credential sealed with its own key — Argon2id derivation, XChaCha20-Poly1305 per secret, auto-lock after 30 minutes idle.</p>
+          <span class="dots w70"></span>
         </article>
-        <article>
+
+        <article class="card">
+          <div class="card-head"><span>Mail</span><span class="faint">Read-only</span></div>
+          <div class="icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7.5 9 6 9-6" /></svg>
+          </div>
           <h3>Mail tracking</h3>
-          <p>Multiple IMAP accounts over password or OAuth2, opened read-only so Santix never marks your mail as read.</p>
+          <p>Multiple IMAP accounts over password or OAuth2 — opened read-only, so Santix never marks your mail as read.</p>
+          <span class="dots w50"></span>
         </article>
-        <article>
+
+        <article class="card">
+          <div class="card-head"><span>Servers</span><span class="faint">Read-only monitoring</span></div>
+          <div class="icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2" /><rect x="3" y="13" width="18" height="7" rx="2" /><path d="M7 7.5h.01M7 16.5h.01" /></svg>
+          </div>
           <h3>VPS monitoring</h3>
-          <p>Read-only SSH checks — CPU, memory, disk, failed services, Docker containers — plus HTTP/TCP health checks, with the host key pinned on first connect.</p>
+          <p>CPU, memory, disk, failed services and Docker containers over read-only SSH — host keys pinned, HTTP/TCP health checks included.</p>
+          <div class="meter-rows">
+            <div><span>vps-01</span><span class="dots w40"></span><span class="faint">CPU</span></div>
+            <div><span>vps-02</span><span class="dots w55"></span><span class="faint">CPU</span></div>
+            <div><span>vps-03</span><span class="dots w25"></span><span class="faint">CPU</span></div>
+          </div>
         </article>
-        <article>
+
+        <article class="card money-card">
+          <div class="card-head"><span>Money</span><span class="faint">Monthly</span></div>
+          <div class="icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2" /><path d="M3 10.5h18" /><path d="M7 15h4" /></svg>
+          </div>
           <h3>Money reminders</h3>
-          <p>Cards by last four digits only, subscriptions detected from receipts and statements, due-date reminders. No card numbers stored, ever.</p>
+          <p>Subscriptions detected from receipts and statements, due-date reminders — cards stored by last four digits only. No card numbers, ever.</p>
+          <ul class="chip-row">
+            <li>JMD</li><li>USD</li><li>CAD</li><li>GBP</li><li>EUR</li>
+          </ul>
         </article>
-        <article>
+
+        <article class="card">
+          <div class="card-head"><span>Discord</span><span class="faint">Automations</span></div>
+          <div class="icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="3" /><path d="M8 16v4l5-4" /></svg>
+          </div>
           <h3>Discord &amp; webhooks</h3>
-          <p>Bot-based server watching, Rich Presence builder, and signed webhooks in and out for automations.</p>
+          <p>Bot-based server watching, a Rich Presence builder, and signed webhooks in and out — rules can label, notify and forward.</p>
+          <span class="dots w60"></span>
         </article>
       </div>
     </section>
 
-    <section id="security" class="section security">
-      <h2>Local-first, by design</h2>
-      <p class="security-copy">
-        Santix runs entirely on your machine. There is no account, no cloud sync and no
-        telemetry — your data lives in a SQLite database in
-        <code>~/.local/share/sh.santix.desktop/</code>, and your secrets stay in the
-        encrypted vault.
-      </p>
+    <section id="security" class="section">
+      <div class="unlock-split">
+        <div class="unlock-art">
+          <span class="unlock-brand">Santix</span>
+          <img class="unlock-mark" src="assets/mark.svg" alt="" width="120" height="120" />
+          <span class="unlock-foot">© Santix 2026. Local-first.</span>
+        </div>
+        <div class="unlock-panel">
+          <div class="card-head"><span>Security</span><span class="faint">Local-first</span></div>
+          <h2 class="unlock-title">Unlocked only on<br />your machine.</h2>
+          <ul class="check-list">
+            <li><span class="check-sq"></span> No telemetry, no account, no cloud sync</li>
+            <li><span class="check-sq"></span> Secrets sealed in the vault — no command ever returns one to the UI</li>
+            <li><span class="check-sq"></span> SSH keys read straight into the vault; host keys pinned on first connect</li>
+            <li><span class="check-sq"></span> Auto-lock pauses mail sync, SSH polling and bots until you unlock</li>
+          </ul>
+          <p class="unlock-note">
+            Your data lives in a SQLite database in
+            <code>~/.local/share/sh.santix.desktop/</code> on your machine — and nowhere else.
+          </p>
+        </div>
+      </div>
     </section>
 
     <section id="download" class="section">
-      <h2>Download</h2>
-      <p class="section-copy">Santix 0.1.0 for Linux x86-64.</p>
-      <div class="downloads">
-        <article>
-          <h3>AppImage</h3>
-          <p>Portable, no install.</p>
-          <code>chmod +x Santix_0.1.0_amd64.AppImage<br />./Santix_0.1.0_amd64.AppImage</code>
-          <a class="button primary" href="https://github.com/indolencery/santix.xyz/releases/download/v0.1.0/Santix_0.1.0_amd64.AppImage">Santix_0.1.0_amd64.AppImage</a>
-        </article>
-        <article>
-          <h3>Debian / Ubuntu (.deb)</h3>
-          <p>Installs with your package manager, tray dependencies included.</p>
-          <code>sudo apt install ./Santix_0.1.0_amd64.deb</code>
-          <a class="button primary" href="https://github.com/indolencery/santix.xyz/releases/download/v0.1.0/Santix_0.1.0_amd64.deb">Santix_0.1.0_amd64.deb</a>
-        </article>
-        <article>
-          <h3>Fedora / RHEL (.rpm)</h3>
-          <p>Installs with dnf.</p>
-          <code>sudo dnf install ./santix-0.1.0-1.x86_64.rpm</code>
-          <a class="button primary" href="https://github.com/indolencery/santix.xyz/releases/download/v0.1.0/santix-0.1.0-1.x86_64.rpm">santix-0.1.0-1.x86_64.rpm</a>
-        </article>
+      <div class="download-panel">
+        <div class="download-inner">
+          <div class="card-head"><span>Download</span><span class="faint">v0.1.0 · Linux x86-64</span></div>
+          <h2>Get Santix.</h2>
+
+          <div class="dl-rows">
+            <div class="dl-row">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11" /><path d="m7 11 5 5 5-5" /><path d="M5 20h14" /></svg>
+              </div>
+              <div class="dl-meta">
+                <h3>AppImage</h3>
+                <p class="mono">Santix_0.1.0_amd64.AppImage</p>
+                <p class="mono faint">chmod +x Santix_0.1.0_amd64.AppImage</p>
+              </div>
+              <a class="button white small" href="https://github.com/indolencery/santix.xyz/releases/download/v0.1.0/Santix_0.1.0_amd64.AppImage">Download</a>
+            </div>
+
+            <div class="dl-row">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11" /><path d="m7 11 5 5 5-5" /><path d="M5 20h14" /></svg>
+              </div>
+              <div class="dl-meta">
+                <h3>Debian / Ubuntu (.deb)</h3>
+                <p class="mono">Santix_0.1.0_amd64.deb</p>
+                <p class="mono faint">sudo apt install ./Santix_0.1.0_amd64.deb</p>
+              </div>
+              <a class="button white small" href="https://github.com/indolencery/santix.xyz/releases/download/v0.1.0/Santix_0.1.0_amd64.deb">Download</a>
+            </div>
+
+            <div class="dl-row">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11" /><path d="m7 11 5 5 5-5" /><path d="M5 20h14" /></svg>
+              </div>
+              <div class="dl-meta">
+                <h3>Fedora / RHEL (.rpm)</h3>
+                <p class="mono">santix-0.1.0-1.x86_64.rpm</p>
+                <p class="mono faint">sudo dnf install ./santix-0.1.0-1.x86_64.rpm</p>
+              </div>
+              <a class="button white small" href="https://github.com/indolencery/santix.xyz/releases/download/v0.1.0/santix-0.1.0-1.x86_64.rpm">Download</a>
+            </div>
+          </div>
+
+          <p class="download-note">
+            On GNOME, enable the “AppIndicator and KStatusNotifierItem Support” shell
+            extension for the tray icon — without it Santix keeps running minimized instead of hiding.
+          </p>
+        </div>
+        <a class="fab" href="https://github.com/indolencery/santix.xyz/releases/download/v0.1.0/Santix_0.1.0_amd64.AppImage" aria-label="Download Santix for Linux">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        </a>
       </div>
-      <p class="section-copy small">
-        On GNOME, enable the “AppIndicator and KStatusNotifierItem Support” shell extension
-        for the tray icon — without it Santix keeps running minimized instead of hiding.
-      </p>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <img src="assets/trefoil.svg" alt="" width="20" height="20" />
-    <span>Santix · santix.xyz · Local-first. No telemetry.</span>
+  <footer class="site-footer micro-label">
+    <span>© Santix 2026. Local-first.</span>
+    <span class="faint">santix.xyz</span>
+    <span class="faint">No telemetry</span>
   </footer>
 </body>
 </html>
