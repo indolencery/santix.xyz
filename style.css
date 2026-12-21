@@ -355,7 +355,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
   inset: 0;
   background:
     linear-gradient(90deg, rgba(8, 8, 8, 0.98) 30%, rgba(8, 8, 8, 0.9) 75%, rgba(8, 8, 8, 0.8)),
-    url("assets/img/banknote.jpg") center / cover no-repeat;
+    url("assets/img/wave.jpg") center / cover no-repeat;
 }
 .money-card > * { position: relative; }
 .chip-row { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1.25rem 0 0; padding: 0; }
