@@ -446,7 +446,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
   border-radius: 20px;
   background:
     linear-gradient(90deg, rgba(10, 10, 10, 0.97) 55%, rgba(10, 10, 10, 0.55)),
-    url("assets/img/column.jpg") center right / cover no-repeat,
+    url("assets/img/wave.jpg") center right / cover no-repeat,
     var(--panel);
   padding: 1.6rem 1.9rem 2rem;
   overflow: hidden;
