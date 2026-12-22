@@ -22,8 +22,8 @@ cp santix.html /path/to/santix-site/index.html
 ```
 
 The template links to `downloads/<file>`; at deploy time those three hrefs are
-rewritten to the `v0.1.0` GitHub release assets in this repo
-(`releases/download/v0.1.0/…`), which is where the AppImage/.deb/.rpm live.
+rewritten to the `v0.1.1` GitHub release assets in this repo
+(`releases/download/v0.1.1/…`), which is where the AppImage/.deb/.rpm live.
 
 ## DNS (Namecheap)
 
