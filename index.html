@@ -177,7 +177,7 @@ section { position: relative; }
   .demo .mini b { font-size: 21px; margin-top: 4px; }
 }
 .controls { display: flex; flex-direction: column; gap: 22px; }
-.seg { display: inline-flex; flex-wrap: wrap; padding: 3px; gap: 2px; border-radius: 999px; background: rgba(255,255,255,.035); border: 1px solid var(--line); align-self: flex-start; }
+.seg { display: inline-flex; flex-wrap: wrap; padding: 3px; gap: 2px; border-radius: 20px; background: rgba(255,255,255,.035); border: 1px solid var(--line); align-self: flex-start; }
 .seg button { font: inherit; color: var(--t3); background: none; border: 0; height: 32px; padding: 0 14px; border-radius: 999px; font-size: 13px; cursor: pointer; }
 .seg button:hover { color: var(--t1); }
 .seg button[aria-pressed='true'] { background: rgba(255,255,255,.1); color: var(--t1); }
@@ -405,7 +405,7 @@ footer { position: relative; overflow: hidden; border-top: 1px solid var(--line)
         </div>
       </article>
 
-      <article class="tile w6 rv" style="grid-column: span 6">
+      <article class="tile w6 rv">
         <span class="label">Webhooks</span>
         <h3>In and out, signed.</h3>
         <p>Point your CI, your bots or your scripts at a local endpoint. Santix checks every signature, then sends what you choose onward.</p>
